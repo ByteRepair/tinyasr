@@ -40,7 +40,7 @@ library_for() {
 triples=()
 for target in "${targets[@]}"; do triples+=("$(triple_for "$target")"); done
 rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal \
-  --target "${triples[@]}" --no-self-update
+  --target "$(IFS=,; echo "${triples[*]}")" --no-self-update
 cargo=(cargo "+$RUST_TOOLCHAIN")
 
 mkdir -p "$root/dist"
