@@ -58,6 +58,9 @@ for target in "${targets[@]}"; do
       # Android 15 devices may use 16 KB pages, and refuse a library aligned
       # for 4 KB.
       flags+=(-C "link-arg=-Wl,-z,max-page-size=16384")
+      # The ARM kernels are NEON assembly, which Rust's armv7 Android target
+      # leaves off; every armv7 device Android 26 runs on has it.
+      if [ "$target" = android-arm ]; then flags+=(-C target-feature=+neon); fi
       ;;
     macos-*)
       flags+=(-C "link-arg=-Wl,-install_name,@rpath/libtinyasr.dylib")
