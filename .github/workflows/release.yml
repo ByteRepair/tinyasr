@@ -17,7 +17,7 @@ jobs:
           - runner: ubuntu-latest
             targets: linux-x64 android-arm64 android-arm android-x64
           - runner: macos-latest
-            targets: macos-arm64
+            targets: macos-arm64 ios
           - runner: windows-latest
             targets: win-x64
     runs-on: ${{ matrix.runner }}
